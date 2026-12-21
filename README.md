@@ -1,88 +1,147 @@
-# Danish M — Portfolio (robust React build)
+<div align="center">
 
-Placement-professional portfolio for **Danish M (dansk)** — B.Tech AI & Data
-Science, SKCT Coimbatore. Rebuilt from a single 5.7 MB `index.html` into a
-maintainable React + Vite + TypeScript + Tailwind project. Same design and
-features: Great Wave hover-reveal, role-marquee loader, pull-bell theme
-toggle (light default, navy/teal), project filters, Code Arena with badge
-coins + GitHub heatmap, Commit Catcher game, Theni → SKCT journey, and the
-postcard → paper-rocket contact with mail-app + Gmail fallback buttons.
+# Danish M — Developer Portfolio
 
-## Run
+**B.Tech AI & Data Science · SKCT, Coimbatore**
+
+A fast, accessible, and interactive personal portfolio built with React, TypeScript, and Vite.
+
+[Live Demo](https://[your-live-url]) · [Resume](./public/resume.pdf) · [Report a Bug](https://github.com/danish-2323/danishm/issues)
+
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+
+</div>
+
+---
+
+## Overview
+
+This is the source code for my placement portfolio, showcasing my projects, skills, coding activity, and journey from Theni to SKCT. It was migrated from a single 5.7 MB `index.html` into a modular, maintainable React + Vite + TypeScript codebase while preserving the original design and interactions.
+
+![Portfolio Preview](./docs/preview.png)
+<!-- Add a screenshot or GIF at docs/preview.png -->
+
+## Features
+
+- **Great Wave hover-reveal** hero with a role-marquee loader
+- **Pull-bell theme toggle** with light (default) and navy/teal themes
+- **Filterable project showcase** by category
+- **Code Arena** with badge coins and a GitHub contribution heatmap
+- **Commit Catcher**, a mini-game built into the page
+- **Theni → SKCT journey** timeline
+- **Interactive contact section**: postcard-to-paper-rocket animation with mail-app and Gmail fallback links
+- **SEO-ready**: Open Graph meta, sitemap, robots.txt, and web manifest
+- **Reduced-motion and responsive support**
+
+## Tech Stack
+
+| Category | Tools |
+| --- | --- |
+| Framework | React, TypeScript |
+| Build Tool | Vite |
+| Styling | Tailwind CSS v4 + custom design tokens |
+| Testing | Vitest |
+| Code Quality | ESLint, Prettier |
+| CI/CD | GitHub Actions |
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18 or later
+- npm
+
+### Installation
 
 ```bash
+git clone https://github.com/danish-2323/danishm.git
+cd danishm
 npm install
-npm run dev        # http://localhost:5173
-npm run build      # type-check + production build to dist/
-npm run preview    # preview the production build
-npm test           # Vitest (mail links, data integrity, section render)
-npm run lint       # ESLint
-npm run format     # Prettier
+npm run dev
 ```
 
-## Structure
+The app runs at `http://localhost:5173`.
+
+### Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Type-check and build for production (`dist/`) |
+| `npm run preview` | Preview the production build locally |
+| `npm test` | Run unit tests with Vitest |
+| `npm run lint` | Lint the codebase with ESLint |
+| `npm run format` | Format the codebase with Prettier |
+
+## Project Structure
 
 ```
-index.html                  slim shell + SEO/OG meta
-public/                     favicon.svg, og-image.jpg, resume.pdf,
-                            manifest.webmanifest, robots.txt, sitemap.xml
-src/
-  main.tsx  App.tsx         entry + composition (hook init order preserved)
-  components/layout/        Chrome (loader/cursor), Header (nav + bell)
-  components/sections/      Hero, About, Works, Toolkit, Arena, Journey,
-                            Wins, Contact — one component per section
-  hooks/                    useThemeBell, useHero, useProjects, useNavEffects,
-                            useArena, useGame, useContact, useEffects, useLoader
-  data/                     badges.ts, content.ts, projects.ts, stats.ts
-  lib/mail.ts               mailto/Gmail link builder (unit-tested)
-  styles/                   tokens, base, layout, sections, components,
-                            arena-game, contact, animations, journey,
-                            theme-bell, professional, responsive
-  assets/images/            great-wave.jpg, portrait.jpg, wave-divider.svg,
-                            badges/*.png (25 badge coins, deduplicated)
+├── .github/workflows/      # CI/CD (GitHub Pages deploy)
+├── public/                 # Static assets: favicon, OG image, resume, sitemap
+├── src/
+│   ├── components/
+│   │   ├── layout/         # Chrome (loader/cursor), Header (nav + bell)
+│   │   └── sections/       # Hero, About, Works, Toolkit, Arena, Journey, Wins, Contact
+│   ├── hooks/              # Feature hooks (theme, hero, projects, arena, game, contact...)
+│   ├── data/               # Content, projects, badges, stats
+│   ├── lib/                # Utilities (mail link builder, unit-tested)
+│   ├── styles/             # Design tokens, layout, animations, themes
+│   └── assets/images/      # Images and badge coins
+├── index.html
+├── vite.config.ts
+└── tsconfig.json
 ```
 
-## Architecture notes
+## Architecture Notes
 
-- **Tailwind v4** is wired via `@tailwindcss/vite`, importing only theme +
-  utilities layers (no preflight), so utility classes are available without
-  resetting the bespoke design system in `src/styles/`.
-- **Feature hooks** contain the animation/interaction logic migrated verbatim
-  from the single-file build, behind typed hook boundaries
-  (`useX(reduced, fine)`). They carry `// @ts-nocheck` as an explicit
-  migration boundary; all components, data, and lib code are strict-typed.
-  Refactor a hook's internals to idiomatic React state incrementally — the
-  boundary makes that safe one feature at a time.
-- **No StrictMode**: the migrated hooks attach DOM listeners/animations and
-  are not idempotent under React's double-effect invocation in dev.
-- **No router**: single-page portfolio with anchor navigation by design.
-- Images that were repeated as base64 data URIs (Great Wave ×7, portrait ×2,
-  25 badge PNGs) are now real files, fingerprinted and cached by Vite.
+- **Tailwind v4** is integrated via `@tailwindcss/vite`, importing only the theme and utilities layers (no preflight) so utilities coexist with the custom design system.
+- **Feature hooks** hold the animation and interaction logic behind typed boundaries. Components, data, and lib code are strictly typed; hooks are being migrated incrementally.
+- **No StrictMode**: the animation hooks attach DOM listeners and are not idempotent under React's double-effect invocation in development.
+- **No router**: a single-page layout with anchor navigation by design.
+- **Optimized assets**: images previously embedded as base64 are now real files, fingerprinted and cached by Vite.
 
-## Deploy
+## Deployment
 
 ### GitHub Pages
+
 ```bash
 npm run build
-# push this repo, then either:
-#  a) Settings → Pages → deploy from branch, folder /dist (commit dist), or
-#  b) use the included .github/workflows/deploy.yml (Actions → Pages)
 ```
-`vite.config.ts` uses `base: "./"`, so project subpaths
-(`username.github.io/repo/`) work without edits.
+
+Either deploy from the `/dist` folder via **Settings → Pages**, or use the included workflow at `.github/workflows/deploy.yml`. The config uses `base: "./"`, so project subpaths work without changes.
 
 ### Vercel / Netlify
-Import the repo; framework preset **Vite**, build `npm run build`,
-output `dist`. No env vars needed.
 
-Before going live: replace the `example.com` URL in `public/sitemap.xml`
-with your domain, and set absolute `og:image` URL in `index.html` if you
-want rich link previews everywhere.
+Import the repository and use:
 
-## Content updates
+- **Framework preset:** Vite
+- **Build command:** `npm run build`
+- **Output directory:** `dist`
 
-- Projects/skills copy: `src/components/sections/Works.tsx` / `Toolkit.tsx`
-  (markup is crawlable), filter categories in `src/data/projects.ts`.
-- Badges/heatmap snapshot: `src/data/badges.ts`, `src/data/stats.ts`.
-- Hero roles/marquee/notebook: `src/data/content.ts`.
-- Resume: replace `public/resume.pdf`.
+> Before going live, replace the `example.com` URL in `public/sitemap.xml` and set an absolute `og:image` URL in `index.html` for rich link previews.
+
+## Customization
+
+| What to update | Where |
+| --- | --- |
+| Projects and skills | `src/components/sections/Works.tsx`, `Toolkit.tsx` |
+| Project filter categories | `src/data/projects.ts` |
+| Badges and heatmap data | `src/data/badges.ts`, `src/data/stats.ts` |
+| Hero roles, marquee, notebook | `src/data/content.ts` |
+| Resume | `public/resume.pdf` |
+
+## Contact
+
+**Danish M**
+
+- GitHub: [@danish-2323](https://github.com/danish-2323)
+- LinkedIn: [your-linkedin-url]
+- Email: [your-email]
+
+## License
+
+Distributed under the MIT License. See [`LICENSE`](./LICENSE) for details.
