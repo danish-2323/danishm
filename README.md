@@ -14,8 +14,6 @@ B.Tech AI & Data Science at SKCT. I build Java/Spring Boot + React systems and F
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-[![Portfolio Preview](https://image.thum.io/get/width/1200/https://danish-2323.github.io/danishm/)](https://danish-2323.github.io/danishm/)
-
 </div>
 
 ---
