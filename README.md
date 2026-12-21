@@ -2,11 +2,11 @@
 
 # Danish M — Developer Portfolio
 
-**B.Tech AI & Data Science · SKCT, Coimbatore**
+**Full-Stack Developer · AI & Data Science · Theni → Coimbatore**
 
-A fast, accessible, and interactive personal portfolio built with React, TypeScript, and Vite.
+B.Tech AI & Data Science at SKCT. I build Java/Spring Boot + React systems and FastAPI AI tools, and ship them as working software.
 
-[Live Demo](https://[your-live-url]) · [Resume](./public/resume.pdf) · [Report a Bug](https://github.com/danish-2323/danishm/issues)
+[Live Demo](https://danish-2323.github.io/danishm/) · [Resume](./public/resume.pdf) · [Report a Bug](https://github.com/danish-2323/danishm/issues)
 
 ![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
@@ -14,21 +14,24 @@ A fast, accessible, and interactive personal portfolio built with React, TypeScr
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
+[![Portfolio Preview](https://raw.githubusercontent.com/danish-2323/danishm/main/public/og-image.jpg)](https://danish-2323.github.io/danishm/)
+
 </div>
 
 ---
 
 ## Overview
 
-This is the source code for my placement portfolio, showcasing my projects, skills, coding activity, and journey from Theni to SKCT. It was migrated from a single 5.7 MB `index.html` into a modular, maintainable React + Vite + TypeScript codebase while preserving the original design and interactions.
+This is the source code for my placement portfolio, showcasing my projects, skills, coding activity, and my journey from Theni to SKCT. It was migrated from a single 5.7 MB `index.html` into a modular, maintainable React + Vite + TypeScript codebase while preserving the original design and interactions.
 
-![Portfolio Preview](./docs/preview.png)
-<!-- Add a screenshot or GIF at docs/preview.png -->
+🌐 **Live site:** [danish-2323.github.io/danishm](https://danish-2323.github.io/danishm/)
 
 ## Features
 
 - **Great Wave hover-reveal** hero with a role-marquee loader
 - **Pull-bell theme toggle** with light (default) and navy/teal themes
+- **SDE / AI-ML mode switch** to tailor the story to the role
+- **Problem notebook** that cycles through real problems I've solved, such as ProcureSphere
 - **Filterable project showcase** by category
 - **Code Arena** with badge coins and a GitHub contribution heatmap
 - **Commit Catcher**, a mini-game built into the page
@@ -47,6 +50,8 @@ This is the source code for my placement portfolio, showcasing my projects, skil
 | Testing | Vitest |
 | Code Quality | ESLint, Prettier |
 | CI/CD | GitHub Actions |
+
+**Skills showcased in the portfolio:** Java, Spring Boot, React, React Native, TypeScript, FastAPI, MySQL, Docker, LangChain, OpenCV, NLP.
 
 ## Getting Started
 
@@ -114,6 +119,8 @@ npm run build
 
 Either deploy from the `/dist` folder via **Settings → Pages**, or use the included workflow at `.github/workflows/deploy.yml`. The config uses `base: "./"`, so project subpaths work without changes.
 
+The site is live at **https://danish-2323.github.io/danishm/**.
+
 ### Vercel / Netlify
 
 Import the repository and use:
@@ -122,7 +129,7 @@ Import the repository and use:
 - **Build command:** `npm run build`
 - **Output directory:** `dist`
 
-> Before going live, replace the `example.com` URL in `public/sitemap.xml` and set an absolute `og:image` URL in `index.html` for rich link previews.
+> **SEO checklist:** make sure `public/sitemap.xml` and `public/robots.txt` point to `https://danish-2323.github.io/danishm/`, and that `og:url` and `og:image` in `index.html` use absolute URLs so link previews work everywhere.
 
 ## Customization
 
@@ -138,9 +145,10 @@ Import the repository and use:
 
 **Danish M**
 
-- GitHub: [@danish-2323](https://github.com/danish-2323)
-- LinkedIn: [your-linkedin-url]
-- Email: [your-email]
+- 🌐 Portfolio: [danish-2323.github.io/danishm](https://danish-2323.github.io/danishm/)
+- 💻 GitHub: [@danish-2323](https://github.com/danish-2323)
+- 💼 LinkedIn: [linkedin.com/in/danishm23](https://www.linkedin.com/in/danishm23)
+- 📧 Email: [danishmoosashameem@gmail.com](mailto:danishmoosashameem@gmail.com)
 
 ## License
 
