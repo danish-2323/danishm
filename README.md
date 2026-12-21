@@ -2,9 +2,9 @@
 
 # Danish M — Developer Portfolio
 
-**Full-Stack Developer · AI & Data Science · Theni → Coimbatore**
+**Full-Stack Developer · AI & Data Science**
 
-B.Tech AI & Data Science at SKCT. I build Java/Spring Boot + React systems and FastAPI AI tools, and ship them as working software.
+B.Tech AI & Data Science student at SKCT, Coimbatore. I build Java/Spring Boot and React systems, along with FastAPI-based AI tools.
 
 [Live Demo](https://danish-2323.github.io/danishm/) · [Resume](./public/resume.pdf) · [Report a Bug](https://github.com/danish-2323/danishm/issues)
 
@@ -20,23 +20,23 @@ B.Tech AI & Data Science at SKCT. I build Java/Spring Boot + React systems and F
 
 ## Overview
 
-This is the source code for my placement portfolio, showcasing my projects, skills, coding activity, and my journey from Theni to SKCT. It was migrated from a single 5.7 MB `index.html` into a modular, maintainable React + Vite + TypeScript codebase while preserving the original design and interactions.
+My personal developer portfolio, showcasing full-stack and AI/ML projects, technical skills, and coding activity. Built with React, TypeScript, Vite, and Tailwind CSS, with a custom design system, interactive animations, and a typed, tested codebase.
 
 🌐 **Live site:** [danish-2323.github.io/danishm](https://danish-2323.github.io/danishm/)
 
 ## Features
 
-- **Great Wave hover-reveal** hero with a role-marquee loader
-- **Pull-bell theme toggle** with light (default) and navy/teal themes
-- **SDE / AI-ML mode switch** to tailor the story to the role
-- **Problem notebook** that cycles through real problems I've solved, such as ProcureSphere
+- **Interactive hero** with a Great Wave hover-reveal and role-marquee loader
+- **Theme toggle** (pull-bell) with light and navy/teal themes
+- **SDE / AI-ML mode switch** to tailor the content to the role
+- **Problem notebook** highlighting real problems solved, such as ProcureSphere, a full-stack procurement platform
 - **Filterable project showcase** by category
-- **Code Arena** with badge coins and a GitHub contribution heatmap
+- **Code Arena** with achievement badges and a GitHub contribution heatmap
 - **Commit Catcher**, a mini-game built into the page
-- **Theni → SKCT journey** timeline
-- **Interactive contact section**: postcard-to-paper-rocket animation with mail-app and Gmail fallback links
-- **SEO-ready**: Open Graph meta, sitemap, robots.txt, and web manifest
-- **Reduced-motion and responsive support**
+- **Journey timeline** from Theni to SKCT
+- **Animated contact section** with mail-app and Gmail fallback links
+- **SEO-ready** with Open Graph meta, sitemap, robots.txt, and web manifest
+- **Responsive** layout with reduced-motion support
 
 ## Tech Stack
 
@@ -44,12 +44,12 @@ This is the source code for my placement portfolio, showcasing my projects, skil
 | --- | --- |
 | Framework | React, TypeScript |
 | Build Tool | Vite |
-| Styling | Tailwind CSS v4 + custom design tokens |
+| Styling | Tailwind CSS v4, custom design tokens |
 | Testing | Vitest |
 | Code Quality | ESLint, Prettier |
 | CI/CD | GitHub Actions |
 
-**Skills showcased in the portfolio:** Java, Spring Boot, React, React Native, TypeScript, FastAPI, MySQL, Docker, LangChain, OpenCV, NLP.
+**Skills featured in the portfolio:** Java, Spring Boot, React, React Native, TypeScript, FastAPI, MySQL, Docker, LangChain, OpenCV, NLP.
 
 ## Getting Started
 
@@ -69,7 +69,7 @@ npm run dev
 
 The app runs at `http://localhost:5173`.
 
-### Available Scripts
+### Scripts
 
 | Command | Description |
 | --- | --- |
@@ -77,57 +77,50 @@ The app runs at `http://localhost:5173`.
 | `npm run build` | Type-check and build for production (`dist/`) |
 | `npm run preview` | Preview the production build locally |
 | `npm test` | Run unit tests with Vitest |
-| `npm run lint` | Lint the codebase with ESLint |
-| `npm run format` | Format the codebase with Prettier |
+| `npm run lint` | Lint with ESLint |
+| `npm run format` | Format with Prettier |
 
 ## Project Structure
 
 ```
-├── .github/workflows/      # CI/CD (GitHub Pages deploy)
+├── .github/workflows/      # CI/CD (GitHub Pages deployment)
 ├── public/                 # Static assets: favicon, OG image, resume, sitemap
 ├── src/
 │   ├── components/
-│   │   ├── layout/         # Chrome (loader/cursor), Header (nav + bell)
+│   │   ├── layout/         # Loader, cursor, header and navigation
 │   │   └── sections/       # Hero, About, Works, Toolkit, Arena, Journey, Wins, Contact
-│   ├── hooks/              # Feature hooks (theme, hero, projects, arena, game, contact...)
+│   ├── hooks/              # Feature hooks (theme, hero, projects, arena, game, contact)
 │   ├── data/               # Content, projects, badges, stats
 │   ├── lib/                # Utilities (mail link builder, unit-tested)
 │   ├── styles/             # Design tokens, layout, animations, themes
-│   └── assets/images/      # Images and badge coins
+│   └── assets/images/      # Images and badge assets
 ├── index.html
 ├── vite.config.ts
 └── tsconfig.json
 ```
 
-## Architecture Notes
+## Design Decisions
 
-- **Tailwind v4** is integrated via `@tailwindcss/vite`, importing only the theme and utilities layers (no preflight) so utilities coexist with the custom design system.
-- **Feature hooks** hold the animation and interaction logic behind typed boundaries. Components, data, and lib code are strictly typed; hooks are being migrated incrementally.
-- **No StrictMode**: the animation hooks attach DOM listeners and are not idempotent under React's double-effect invocation in development.
-- **No router**: a single-page layout with anchor navigation by design.
-- **Optimized assets**: images previously embedded as base64 are now real files, fingerprinted and cached by Vite.
+- **Tailwind CSS v4** is integrated via `@tailwindcss/vite`, importing only the theme and utilities layers (no preflight), so utility classes work alongside the custom design system without resetting it.
+- **Feature hooks** encapsulate animation and interaction logic behind typed boundaries, while components, data, and utilities are strictly typed.
+- **Single-page layout** with anchor navigation, so no router is needed.
+- **Optimized assets**: images are served as fingerprinted static files, cached by Vite.
 
 ## Deployment
 
-### GitHub Pages
+The site is deployed to GitHub Pages at **https://danish-2323.github.io/danishm/**.
 
 ```bash
 npm run build
 ```
 
-Either deploy from the `/dist` folder via **Settings → Pages**, or use the included workflow at `.github/workflows/deploy.yml`. The config uses `base: "./"`, so project subpaths work without changes.
+Deploy the `dist/` folder through **Settings → Pages**, or use the included workflow at `.github/workflows/deploy.yml`. The Vite config uses `base: "./"`, so project subpaths work without changes.
 
-The site is live at **https://danish-2323.github.io/danishm/**.
-
-### Vercel / Netlify
-
-Import the repository and use:
+The project also deploys to Vercel or Netlify with these settings:
 
 - **Framework preset:** Vite
 - **Build command:** `npm run build`
 - **Output directory:** `dist`
-
-> **SEO checklist:** make sure `public/sitemap.xml` and `public/robots.txt` point to `https://danish-2323.github.io/danishm/`, and that `og:url` and `og:image` in `index.html` use absolute URLs so link previews work everywhere.
 
 ## Customization
 
