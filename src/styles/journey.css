@@ -1,0 +1,83 @@
+/* ---------- roots route: Theni → school → SKCT ---------- */
+.route{position:relative;margin:46px 0 58px}
+.route-line{position:absolute;left:12%;right:12%;top:10px;height:3px;border-radius:99px;background:var(--line)}
+.route-fill{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--indigo),#7fd0ff,var(--accent));
+  transition:width 2.5s cubic-bezier(.25,.7,.25,1) .25s}
+.route.in .route-fill{width:100%}
+.route-boat{position:absolute;left:0;top:50%;width:36px;height:36px;border-radius:50%;z-index:2;
+  transform:translate(-50%,-50%);background:var(--accent);color:#fff;display:grid;place-items:center;
+  box-shadow:0 10px 24px rgba(255,90,31,.45);transition:left 2.5s cubic-bezier(.25,.7,.25,1) .25s}
+.route-boat svg{width:21px;height:21px}
+.route.in .route-boat{left:100%}
+.route-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:38px}
+.route-stop{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;
+  padding:24px 22px;overflow:hidden;opacity:0;transform:translateY(30px);
+  transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.route-stop::after{content:"";position:absolute;inset:auto -25% -60% -25%;height:72%;border-radius:50%;
+  background:url("../assets/images/great-wave.jpg") center/cover;opacity:0;transition:opacity .45s;pointer-events:none}
+.route-stop:hover{border-color:rgba(255,90,31,.65)}
+.route-stop:hover::after{opacity:.42}
+.route-stop::before{content:"";position:absolute;top:-33px;left:50%;width:13px;height:13px;border-radius:50%;
+  background:var(--bg);border:3.5px solid var(--accent);z-index:2;
+  transform:translateX(-50%) scale(0);transition:transform .5s cubic-bezier(.2,.9,.3,1.6)}
+.route.in .route-stop{opacity:1;transform:none}
+.route.in .route-stop::before{transform:translateX(-50%) scale(1)}
+.route.in .route-stop:nth-child(2){transition-delay:.45s}.route.in .route-stop:nth-child(3){transition-delay:.95s}
+.route.in .route-stop:nth-child(4){transition-delay:1.45s}
+.route.in .route-stop:nth-child(2)::before{transition-delay:.55s}
+.route.in .route-stop:nth-child(3)::before{transition-delay:1.05s}
+.route.in .route-stop:nth-child(4)::before{transition-delay:1.55s}
+.rs-pin{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.24em;color:var(--accent)}
+.route-stop h3{font-family:Anton,sans-serif;font-weight:400;font-size:29px;line-height:1.05;margin:12px 0 5px;text-transform:uppercase;position:relative;z-index:1}
+.rs-sub{font-size:13px;font-weight:700;color:var(--indigo);margin:0 0 10px;position:relative;z-index:1}
+html[data-theme="light"] .rs-sub{color:#1d4e89}
+.route-stop p.body{color:var(--muted);font-size:14px;line-height:1.62;margin:0;position:relative;z-index:1}
+.rs-score{display:flex;align-items:baseline;gap:9px;margin-top:16px;position:relative;z-index:1}
+.rs-score .big{font-family:Anton,sans-serif;font-size:42px;line-height:1}
+.rs-score .big em{color:var(--accent);font-style:normal}
+.rs-score>span:not(.big){font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.16em;color:var(--muted)}
+.scorebar{height:9px;border-radius:99px;background:var(--chip);overflow:hidden;margin-top:11px;position:relative;z-index:1}
+.scorebar i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--indigo),var(--accent));transition:width 1.5s cubic-bezier(.2,.8,.2,1) .7s}
+.route.in .scorebar i{width:var(--w)}
+@media(max-width:1020px){.route-grid{grid-template-columns:repeat(2,1fr)}
+  .route-line{left:25%;right:25%}}
+@media(max-width:700px){
+  .route-grid{grid-template-columns:1fr;padding:0 0 0 46px;gap:14px}
+  .route-line{left:17px;right:auto;top:16px;bottom:16px;width:3px;height:auto}
+  .route-fill{width:100%!important;height:0;transition:height 2.5s cubic-bezier(.25,.7,.25,1) .25s}
+  .route.in .route-fill{height:100%}
+  .route-boat{left:50%;top:0;transition:top 2.5s cubic-bezier(.25,.7,.25,1) .25s}
+  .route.in .route-boat{left:50%;top:100%}
+  .route-stop::before{top:30px;left:-37px;transform:scale(0)}
+  .route.in .route-stop::before{transform:scale(1)}
+}
+/* timeline spine draws as you scroll */
+.timeline{position:relative}
+.timeline::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:2.5px;background:var(--line);border-radius:99px}
+.timeline::after{content:"";position:absolute;left:9px;top:0;width:2.5px;height:calc(var(--tlp,0)*100%);
+  background:linear-gradient(180deg,var(--indigo),var(--accent));border-radius:99px}
+.tl{position:relative;padding-left:42px}
+.tl:hover{padding-left:52px}
+.tl::before{content:"";position:absolute;left:3.5px;top:38px;width:13px;height:13px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--muted);transition:.4s;z-index:1}
+.tl.in::before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 6px rgba(255,90,31,.16)}
+@media(max-width:760px){.tl{padding-left:38px}.tl:hover{padding-left:42px}}
+/* postcard stamp lands when it scrolls in */
+.postcard-zone.in .stamp{animation:stampIn .65s cubic-bezier(.2,.9,.3,1.4) .35s both}
+.postcard-zone.in .postmark{animation:postmarkIn .6s ease .7s both}
+@keyframes stampIn{from{opacity:0;transform:rotate(14deg) scale(1.7)}to{opacity:1;transform:rotate(3deg) scale(1)}}
+@keyframes postmarkIn{from{opacity:0;transform:rotate(-24deg) scale(1.45)}to{opacity:1;transform:rotate(-12deg) scale(1)}}
+/* back to top with scroll ring */
+#toTop{position:fixed;right:20px;z-index:95;width:52px;height:52px;border-radius:50%;border:0;
+  bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:conic-gradient(var(--accent) calc(var(--p,0)*1%),var(--line) 0);
+  color:var(--text);font-size:19px;font-weight:800;display:grid;place-items:center;
+  opacity:.62;transform:scale(.88);transition:opacity .4s,transform .45s cubic-bezier(.2,.9,.3,1.3);box-shadow:var(--shadow)}
+#toTop::before{content:"";position:absolute;inset:3.5px;border-radius:50%;background:var(--panel)}
+#toTop span{position:relative;z-index:1}
+#toTop.show{opacity:1;transform:none}
+#toTop:hover span{animation:toTopBob .7s ease infinite}
+@keyframes toTopBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(max-width:640px){#toTop{width:44px;height:44px;right:14px;opacity:.5;font-size:16px}#toTop.show{opacity:1}}

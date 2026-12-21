@@ -1,0 +1,94 @@
+/* ---------- animation layer: roots route, parallax, trail, micro-motion ---------- */
+html{scrollbar-width:thin;scrollbar-color:var(--indigo) var(--bg)}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--indigo),var(--accent));border-radius:99px}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;border-radius:6px}
+section,.contact{scroll-margin-top:86px}
+#progress{background:#ffd21f;box-shadow:0 0 12px rgba(255,210,31,.65)}
+#trail{position:fixed;inset:0;width:100vw;height:100dvh;z-index:108;pointer-events:none}
+#spotlight{position:fixed;left:-280px;top:-280px;width:560px;height:560px;z-index:1;pointer-events:none;border-radius:50%;
+  background:radial-gradient(circle,rgba(61,139,219,.13),rgba(255,90,31,.05) 42%,transparent 68%);
+  opacity:0;transition:opacity .4s}
+@media(pointer:coarse){#trail,#spotlight{display:none}}
+/* hero entrance + living type */
+@keyframes riseIn{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@keyframes dropIn{from{opacity:0;transform:translateY(-42px) rotate(7deg)}to{opacity:1;transform:none}}
+.hero .kicker{animation:riseIn .8s .05s both}
+.hero h1{animation:riseIn .95s .16s both}
+.hero .role-line{animation:riseIn .8s .34s both}
+.hero .hero-sub{animation:riseIn .8s .46s both}
+.hero .cta-row{animation:riseIn .8s .58s both}
+.notebook-wrap{animation:dropIn 1s .55s cubic-bezier(.2,.9,.3,1.25) both}
+.hero-foot{animation:riseIn .8s .8s both}
+h1 .wave-word{background:linear-gradient(100deg,var(--accent),#ffb01f,var(--accent));background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  animation:waveWord 3.2s linear infinite}
+@keyframes waveWord{to{background-position:-220% 0}}
+.caret{display:inline-block;color:var(--accent);animation:caretBlink 1s steps(1) infinite}
+@keyframes caretBlink{50%{opacity:0}}
+.hero-foam{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.hero-foam i{position:absolute;bottom:-12px;border-radius:50%;background:rgba(234,242,248,.55);
+  animation:heroRise linear infinite}
+@keyframes heroRise{0%{transform:translateY(0) translateX(0);opacity:0}18%{opacity:.8}
+  100%{transform:translateY(-88vh) translateX(38px);opacity:0}}
+/* buttons: shine sweep + magnetic (JS) */
+.btn,.socials a,.resumebtn{position:relative;overflow:hidden}
+.btn::after,.socials a::after{content:"";position:absolute;top:0;bottom:0;width:55%;left:-70%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:skewX(-18deg);transition:left .55s ease;pointer-events:none}
+.btn:hover::after,.socials a:hover::after{left:125%}
+.brand .br{display:inline-block;transition:transform .35s cubic-bezier(.2,.9,.3,1.5)}
+.brand:hover .br{transform:rotate(-9deg) scale(1.14)}
+.iconbtn{transition:transform .4s,border-color .25s}
+.iconbtn:hover{transform:rotate(24deg) scale(1.08);border-color:var(--accent)}
+.pillnav a:hover{transform:translateY(-1px)}
+/* chapter rule draws itself */
+.chapter{display:flex;align-items:center;gap:16px}
+.chapter::after{content:"";height:2px;flex:0 0 0;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent),transparent);transition:flex-basis 1.1s cubic-bezier(.2,.8,.2,1) .25s}
+.chapter.in::after{flex-basis:min(180px,32vw)}
+.contact .chapter{justify-content:center}
+.contact .chapter::after{display:none}
+/* reveal variants */
+.reveal{transition:opacity .85s ease,transform .85s cubic-bezier(.2,.8,.2,1),filter .85s ease}
+.rv-left{transform:translateX(-46px)}.rv-right{transform:translateX(46px)}
+.rv-zoom{transform:scale(.92) translateY(22px)}
+.rv-blur{filter:blur(10px);transform:translateY(26px) scale(.985)}
+.reveal.in{opacity:1;transform:none;filter:none}
+@media(max-width:640px){.rv-left{transform:translateX(-14px)}.rv-right{transform:translateX(14px)}
+  .portrait-wrap{width:min(318px,80vw)}
+  .portrait-ring{inset:-9px}
+  .portrait-stamp{right:2px}}
+/* card glare sweep */
+.card::before{background:radial-gradient(420px circle at var(--cx,50%) var(--cy,50%),rgba(61,139,219,.22),transparent 65%),
+  linear-gradient(115deg,transparent 32%,rgba(234,242,248,.14) 48%,transparent 62%);
+  background-size:100% 100%,260% 100%;background-position:0 0,120% 0;transition:opacity .35s,background-position .8s ease}
+.card:hover::before{opacity:1;background-position:0 0,-60% 0}
+.stat,.skill-col,.ach>div,.arena-panel{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.stat:hover,.skill-col:hover,.ach>div:hover{box-shadow:0 20px 44px rgba(0,0,0,.32)}
+/* skill chips pop in, heatmap cells cascade */
+.skill-col.in .chips span{animation:chipPop .5s cubic-bezier(.2,.9,.3,1.4) both;animation-delay:var(--d,0ms)}
+@keyframes chipPop{from{opacity:0;transform:translateY(14px) scale(.85)}to{opacity:1;transform:none}}
+.heatmap i{opacity:.14;transition:opacity .55s ease,transform .2s ease;transition-delay:var(--d,0ms),0ms}
+.arena-panel.in .heatmap i{opacity:1}
+.heatmap i:hover{transform:scale(1.7);outline:1.5px solid var(--accent);position:relative;z-index:2}
+/* badge coins float + burst */
+.coin-cell{animation:coinFloat 5.2s ease-in-out infinite}
+.coin-cell:nth-child(odd){animation-delay:-2.6s}
+@keyframes coinFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.burst{position:absolute;inset:0;pointer-events:none;z-index:4}
+.burst i{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:var(--c,#ffb01f);
+  animation:burstFly .78s cubic-bezier(.15,.8,.4,1) forwards}
+@keyframes burstFly{0%{transform:translate(-50%,-50%) scale(1);opacity:1}
+  100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.15);opacity:0}}
+.game-panel:focus-within{border-color:rgba(255,90,31,.6);box-shadow:0 0 0 4px rgba(255,90,31,.12)}
+/* portrait ring pulse + stamp wiggle */
+.portrait-ring{animation:ringPulse 4.6s ease-in-out infinite}
+@keyframes ringPulse{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.022);opacity:1}}
+.portrait-wrap:hover .portrait-stamp{animation:stampWiggle .55s ease}
+@keyframes stampWiggle{0%,100%{transform:rotate(7deg)}35%{transform:rotate(1deg) scale(1.1)}70%{transform:rotate(11deg)}}
+/* animated wave divider */
+.wave-strip{height:28px;opacity:.5;pointer-events:none;
+  background-image:url("../assets/images/wave-divider.svg");
+  background-repeat:repeat-x;background-size:60px 26px;animation:waveStrip 2.8s linear infinite}
+@keyframes waveStrip{to{background-position-x:60px}}

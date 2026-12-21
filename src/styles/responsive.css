@@ -1,0 +1,4 @@
+/* Responsive rules intentionally live beside their components in the section
+   stylesheets above (media queries were preserved in-place during the split
+   so cascade order is identical to the original single file). Add new
+   cross-cutting breakpoints here; this file is imported last. */

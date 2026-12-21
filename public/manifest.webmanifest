@@ -1,0 +1,10 @@
+{
+  "name": "Danish M — Full-Stack & AI/ML Portfolio",
+  "short_name": "dansk",
+  "description": "Full-stack Java/Spring Boot + React and FastAPI AI tools. B.Tech AI & Data Science at SKCT, Coimbatore.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f4ecd9",
+  "theme_color": "#0d2036",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

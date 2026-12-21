@@ -1,0 +1,67 @@
+/* ---------- hanging rope + bell theme pull ---------- */
+.bell-pull{position:relative;width:48px;height:38px;flex:none;border:0;background:transparent;padding:0;
+  cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+  --pull:0px;--tilt:0deg}
+.bell-pull:active{cursor:grabbing}
+.bell-rig{position:absolute;left:50%;top:-11px;transform:translateX(-50%);transform-origin:50% 0;
+  display:flex;flex-direction:column;align-items:center;touch-action:none;
+  animation:bellSway 4.6s ease-in-out infinite alternate}
+@keyframes bellSway{from{transform:translateX(-50%) rotate(-2.4deg)}to{transform:translateX(-50%) rotate(2.4deg)}}
+.bell-pull.grabbing .bell-rig,.bell-pull.settling .bell-rig{animation:none;
+  transform:translateX(-50%) rotate(var(--tilt))}
+.bell-mount{width:24px;height:7px;border-radius:0 0 5px 5px;flex:none;position:relative;z-index:2;
+  background:linear-gradient(180deg,#5b4322,#8a6a35);box-shadow:0 2px 5px rgba(0,0,0,.35)}
+.bell-mount::before,.bell-mount::after{content:"";position:absolute;top:2px;width:3px;height:3px;border-radius:50%;background:#2e2110}
+.bell-mount::before{left:4px}.bell-mount::after{right:4px}
+.bell-rope{width:6px;height:calc(40px + var(--pull));flex:none;border-radius:3px;margin-top:-1px;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.38),transparent 38%,rgba(255,255,255,.35) 55%,rgba(0,0,0,.38)),
+    repeating-linear-gradient(48deg,#d8b878 0 4px,#96702f 4px 8px);
+  box-shadow:1px 2px 4px rgba(0,0,0,.3)}
+.bell-wrap{position:relative;width:46px;height:46px;flex:none;margin-top:-3px;touch-action:none;
+  transform-origin:50% -6px;transition:filter .25s;
+  filter:drop-shadow(0 7px 10px rgba(0,0,0,.38))}
+.bell-pull.near .bell-wrap{filter:drop-shadow(0 8px 18px rgba(255,176,31,.75))}
+.bell-wrap svg{width:100%;height:100%;display:block;overflow:visible}
+.bell-clapper{transform-origin:24px 34px}
+.bell-icon{position:absolute;left:50%;top:47%;font-size:16px;line-height:1;pointer-events:none;
+  transform:translate(-50%,-50%) rotateY(0deg);transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.4)}
+.bell-icon.moon{color:#17314e}
+.bell-icon.sun{color:#c2410c;opacity:0;transform:translate(-50%,-50%) rotateY(90deg) scale(.6)}
+html[data-theme="light"] .bell-icon.moon{opacity:0;transform:translate(-50%,-50%) rotateY(-90deg) scale(.6)}
+html[data-theme="light"] .bell-icon.sun{opacity:1;transform:translate(-50%,-50%) rotateY(0deg)}
+html[data-theme="light"] .bell-wrap{filter:drop-shadow(0 7px 16px rgba(255,176,31,.55))}
+.bell-ring{position:absolute;left:50%;top:52%;width:52px;height:52px;border-radius:50%;pointer-events:none;
+  border:2.5px solid var(--accent);opacity:0;transform:translate(-50%,-50%) scale(.5)}
+.bell-ring.r2{border-color:#ffb01f}.bell-ring.r3{border-color:var(--indigo)}
+.bell-pull.ringing .bell-ring{animation:bellRingOut .95s ease-out forwards}
+.bell-pull.ringing .bell-ring.r2{animation-delay:.14s}
+.bell-pull.ringing .bell-ring.r3{animation-delay:.28s}
+@keyframes bellRingOut{0%{opacity:.9;transform:translate(-50%,-50%) scale(.5)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(2.1)}}
+.bell-pull.ringing .bell-wrap{animation:bellSwing .95s cubic-bezier(.3,.7,.4,1)}
+@keyframes bellSwing{0%{transform:rotate(0)}18%{transform:rotate(17deg)}38%{transform:rotate(-13deg)}
+  56%{transform:rotate(9deg)}72%{transform:rotate(-5deg)}86%{transform:rotate(2.5deg)}100%{transform:rotate(0)}}
+.bell-pull.ringing .bell-clapper{animation:clapperSwing .95s ease-in-out}
+@keyframes clapperSwing{0%{transform:rotate(0)}18%{transform:rotate(-24deg)}38%{transform:rotate(20deg)}
+  56%{transform:rotate(-13deg)}72%{transform:rotate(7deg)}100%{transform:rotate(0)}}
+.bell-hint{margin-top:1px;font-family:"JetBrains Mono",monospace;font-size:8.5px;font-weight:600;
+  letter-spacing:.22em;color:var(--muted);background:var(--navbg);border:1px solid var(--line);
+  border-radius:999px;padding:2px 7px 2px 9px;animation:bellHintBob 1.9s ease-in-out infinite;transition:opacity .4s}
+@keyframes bellHintBob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.bell-pull.used .bell-hint{opacity:0}
+@media(max-width:640px){
+  .bell-pull{width:42px}
+  .bell-rope{height:calc(34px + var(--pull))}
+  .bell-wrap{width:41px;height:41px}
+  .bell-hint{font-size:7.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}.reveal{opacity:1;transform:none;filter:none}
+  .route-stop{opacity:1;transform:none}.route-fill{width:100%;height:100%}
+  .route-boat{left:100%}.route.in .route-boat{top:100%}
+  .scorebar i{width:var(--w)}#trail,#spotlight{display:none}
+  .bell-rig{animation:none}.bell-hint{animation:none}
+  .bell-pull.ringing .bell-wrap,.bell-pull.ringing .bell-ring{animation:none}
+}

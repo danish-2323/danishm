@@ -1,0 +1,96 @@
+/* ================= professional finish + reference-style loader ================= */
+:root{--pro:#0f766e;--pro-navy:#0d2036}
+html[data-theme="dark"]{--pro:#2dd4bf}
+/* single subtle top line + scroll progress in one professional accent */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:119;pointer-events:none;
+  background:var(--line)}
+#progress{height:3px;background:var(--pro);box-shadow:none}
+::-webkit-scrollbar-thumb{background:var(--pro-navy)}
+html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:var(--pro)}
+/* headings: clean navy/teal accent, no character effects */
+h1 .wave-word{color:var(--pro);background:none;-webkit-text-fill-color:currentColor;animation:none}
+h2 .thin{color:transparent;-webkit-text-stroke:2px var(--muted);background:none;
+  -webkit-text-fill-color:transparent;animation:none}
+h2.reveal{letter-spacing:.05em;transition:opacity .85s ease,transform .85s cubic-bezier(.2,.8,.2,1),filter .85s ease,letter-spacing 1.1s ease}
+h2.reveal.in{letter-spacing:.01em}
+.chapter{color:var(--pro)}
+.chapter::after{background:linear-gradient(90deg,var(--pro),transparent);box-shadow:none;animation:none}
+.brand:hover{text-shadow:none}
+.pillnav a:hover{color:var(--text);text-shadow:none}
+.pillnav a.active{box-shadow:none}
+/* orb cursor in navy/teal */
+#cursor .dot{transition:width .3s,height .3s,background .3s,box-shadow .3s}
+body.cursor-hot #cursor .dot{width:44px;height:44px;background:rgba(15,118,110,.16);
+  box-shadow:0 0 0 1.5px rgba(15,118,110,.55);backdrop-filter:blur(1px)}
+/* scroll-velocity skew on marquee */
+.marquee{transition:none;will-change:transform}
+/* numbered work cards */
+.card .idx span:first-child{font-family:Anton,sans-serif;font-size:30px;letter-spacing:.04em;color:var(--line);transition:.35s;line-height:1}
+.card:hover .idx span:first-child{color:var(--pro)}
+.card::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;transform:scaleX(0);transform-origin:left;
+  background:var(--pro);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.card.featured::after{left:0;right:0;top:0;bottom:auto;width:auto;height:3px;background:var(--pro);
+  -webkit-mask-image:none;mask-image:none;opacity:1}
+.card:hover::after{transform:scaleX(1)}
+/* timeline + route + score bars in the same accent */
+.timeline::after{background:var(--pro);box-shadow:none}
+.route-fill{background:var(--pro);box-shadow:none}
+.scorebar i{background:var(--pro)}
+/* dual-direction toolkit marquee */
+.stack-mq{margin:34px 0 6px;border-block:1px solid var(--line);padding:10px 0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.stack-mq .row{display:flex;width:max-content;white-space:nowrap;animation:mq 30s linear infinite}
+.stack-mq .row.rev{animation-direction:reverse;margin-top:6px}
+.stack-mq span{font-family:Anton,sans-serif;font-size:clamp(24px,3.6vw,40px);text-transform:uppercase;
+  padding:0 16px;color:transparent;-webkit-text-stroke:1.4px var(--muted)}
+.stack-mq span b{color:var(--pro);-webkit-text-stroke:0;font-weight:400}
+.stack-mq:hover .row{animation-play-state:paused}
+.mq-track span b{color:var(--pro)}
+
+/* ---------- loading page: giant role marquee + centred loading pill ----------
+   Adapted from the old reference, recoloured to this portfolio's light theme. */
+body.loading{overflow:hidden}
+#preloader{position:fixed;inset:0;z-index:300;overflow:hidden;background:var(--bg);color:var(--text);
+  background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:34px 34px;
+  transition:opacity .6s ease,visibility .6s}
+#preloader::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34vh;pointer-events:none;
+  background:url("../assets/images/great-wave.jpg") center 72%/cover;opacity:.10;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000);mask-image:linear-gradient(180deg,transparent,#000)}
+#preloader.done{opacity:0;visibility:hidden;pointer-events:none}
+.pre-top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;
+  padding:26px clamp(20px,4vw,44px);font-weight:800;font-size:16px;letter-spacing:.01em}
+.pre-top .pre-top-r{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;
+  letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.pre-marquee{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);overflow:hidden;z-index:1}
+.pre-track{display:flex;width:max-content;white-space:nowrap;animation:preMq 20s linear infinite;will-change:transform}
+.pre-track span{font-family:Manrope,system-ui,sans-serif;font-weight:800;text-transform:uppercase;
+  font-size:clamp(46px,7.6vw,104px);line-height:1.05;letter-spacing:-.01em;padding-right:.35em}
+.pre-track i{font-style:normal;color:var(--pro);padding:0 .18em}
+@keyframes preMq{to{transform:translateX(-50%)}}
+.pre-pill{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;overflow:hidden;
+  display:flex;align-items:center;gap:30px;background:var(--pro-navy);color:#f4ecd9;
+  border-radius:999px;padding:24px 48px 27px;box-shadow:0 24px 50px rgba(13,32,54,.35);
+  font-size:15px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+html[data-theme="dark"] .pre-pill{background:#eef4fa;color:var(--pro-navy)}
+#prePct{font-variant-numeric:tabular-nums;color:#9db4c9;letter-spacing:.08em;min-width:52px;text-align:right}
+html[data-theme="dark"] #prePct{color:#4c6176}
+.pre-pill-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(244,236,217,.16)}
+.pre-pill-bar b{display:block;height:100%;width:var(--load,0%);background:var(--pro);transition:width .16s ease}
+.pre-status{position:absolute;left:50%;top:calc(50% + 72px);transform:translateX(-50%);z-index:3;margin:0;
+  font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--muted);text-align:center;white-space:nowrap}
+.pre-skip{position:absolute;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translateX(-50%);z-index:3;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:600;
+  letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:640px){
+  .pre-top{padding:20px}
+  .pre-top .pre-top-r{display:none}
+  .pre-pill{gap:20px;padding:19px 32px 22px;font-size:13.5px}
+  #prePct{min-width:46px}
+  .pre-status{top:calc(50% + 60px)}
+}
+@media(prefers-reduced-motion:reduce){
+  #preloader{display:none}
+  .pre-track,.stack-mq .row{animation:none}
+}

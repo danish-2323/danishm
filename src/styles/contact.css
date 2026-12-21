@@ -1,0 +1,63 @@
+/* ---------- postcard contact ---------- */
+.postcard-zone{position:relative;max-width:880px;margin:44px auto 8px;perspective:1200px;text-align:left}
+.postcard{position:relative;background:linear-gradient(155deg,#fdf8ec,#f3e8cd);color:#17314e;border-radius:10px;
+  box-shadow:0 34px 70px rgba(0,0,0,.45);padding:30px 32px 26px;transform:rotate(-1.2deg);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s;overflow:hidden}
+.postcard::before{content:"";position:absolute;inset:0;background:url("../assets/images/great-wave.jpg") center 88%/cover;opacity:.13;pointer-events:none}
+.postcard:hover{transform:rotate(0deg) translateY(-3px)}
+.pc-grid{position:relative;display:grid;grid-template-columns:1.25fr 1px 1fr;gap:26px}
+.pc-divider{background:repeating-linear-gradient(180deg,#b7a67f 0 7px,transparent 7px 14px);width:1.5px}
+.pc-label{font-family:Caveat,cursive;font-size:27px;font-weight:700;color:#c2410c;margin:0 0 10px}
+.pc-field{margin-bottom:14px}
+.pc-field label{display:block;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.24em;color:#7a8aa0;margin-bottom:5px}
+.pc-field input,.pc-field textarea{width:100%;border:0;border-bottom:1.5px solid #cdbd97;background:transparent;color:#17314e;
+  font-family:Caveat,cursive;font-size:23px;font-weight:600;padding:3px 2px 5px;border-radius:0;outline:none;resize:vertical}
+.pc-field textarea{min-height:104px;line-height:1.35;
+  background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(61,139,219,.25) 31px 32px)}
+.pc-field input:focus,.pc-field textarea:focus{border-bottom-color:#ff5a1f}
+.pc-field input::placeholder,.pc-field textarea::placeholder{color:#a4936f}
+.pc-right{position:relative;padding-top:2px}
+.stamp{position:absolute;top:0;right:0;width:86px;padding:5px;background:#fffdf6;border:1.5px dashed #b7a67f;transform:rotate(3deg)}
+.stamp img{display:block;width:100%;height:78px;object-fit:cover;object-position:top center}
+.stamp span{display:block;text-align:center;font-family:"JetBrains Mono",monospace;font-size:8.5px;letter-spacing:.14em;color:#7a8aa0;padding-top:4px}
+.postmark{position:absolute;top:16px;right:64px;width:104px;height:104px;border:2px solid rgba(23,49,78,.45);border-radius:50%;
+  display:grid;place-items:center;text-align:center;transform:rotate(-12deg);color:rgba(23,49,78,.62);
+  font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.16em;line-height:1.7;pointer-events:none}
+.pc-to{margin-top:128px}
+.pc-to p{font-family:Caveat,cursive;font-size:26px;font-weight:700;margin:0 0 4px;line-height:1.3}
+.pc-to .addr{font-family:"JetBrains Mono",monospace;font-size:12px;color:#41597a;word-break:break-all}
+.pc-lines{margin-top:16px;display:grid;gap:22px}
+.pc-lines i{border-bottom:1.5px solid #cdbd97;display:block}
+.pc-foot{position:relative;display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:24px}
+.pc-send{background:var(--accent);color:#fff;border:0;font-weight:800;font-size:15px;padding:14px 28px;border-radius:999px;min-height:48px;transition:.25s}
+.pc-send:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(255,90,31,.4)}
+.pc-note{font-size:12.5px;color:#6b7d94;max-width:420px;line-height:1.5;margin:0}
+.pc-error{color:#b91c1c;font-weight:700;font-size:13.5px;margin:0;display:none}
+.postcard.fold{transform:rotate(-7deg) scale(.55,.28) skewX(-14deg);opacity:0;pointer-events:none}
+.rocket{position:absolute;left:50%;top:46%;width:150px;z-index:5;opacity:0;pointer-events:none;transform:translate(-50%,-50%)}
+.rocket svg{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 22px rgba(0,0,0,.4))}
+.rocket .flame{transform-origin:18px 62px;animation:flame .22s ease-in-out infinite alternate}
+@keyframes flame{from{transform:scale(.82)}to{transform:scale(1.18)}}
+.rocket.fly{animation:rocketfly 2.1s cubic-bezier(.35,.6,.3,1) forwards}
+@keyframes rocketfly{
+ 0%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(.5)}
+ 14%{opacity:1;transform:translate(-58%,-72%) rotate(-16deg) scale(1)}
+ 45%{opacity:1;transform:translate(6vw,-190%) rotate(-24deg) scale(1.05)}
+ 78%{opacity:1;transform:translate(30vw,-330%) rotate(-34deg) scale(.9)}
+ 100%{opacity:0;transform:translate(44vw,-470%) rotate(-42deg) scale(.7)}}
+.rocket-trail{position:absolute;left:8%;top:64%;width:70%;height:120px;opacity:0;pointer-events:none}
+.rocket-trail path{stroke:var(--accent);stroke-width:2.5;fill:none;stroke-dasharray:7 9;stroke-linecap:round}
+.rocket-trail.show{opacity:.85;transition:opacity .4s}
+.pc-to a.addr{text-decoration:underline dotted;text-underline-offset:3px}
+.pc-done{display:none;text-align:center;margin:30px auto 0;max-width:660px}
+.pc-done.show{display:block;animation:pcDoneIn .5s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pcDoneIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.pc-done-title{font-family:Caveat,cursive;font-size:30px;font-weight:700;color:var(--text);margin:0;line-height:1.25}
+.pc-done-note{font-size:14px;color:var(--muted);line-height:1.6;margin:8px auto 0;max-width:520px}
+.pc-done-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+@media(max-width:700px){
+ .pc-grid{grid-template-columns:1fr;gap:18px}.pc-divider{display:none}
+ .postcard{padding:24px 20px 22px}.pc-to{margin-top:118px}
+ .stamp{width:74px}.postmark{right:52px;width:92px;height:92px}
+ .rocket{width:112px}
+}

@@ -1,0 +1,7 @@
+/* ---------- cursor label (akash-style) ---------- */
+#cursor{position:fixed;z-index:110;pointer-events:none;left:0;top:0;opacity:0;transition:opacity .25s}
+#cursor .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);transform:translate(-50%,-50%)}
+#cursor .tag{position:absolute;left:14px;top:10px;background:var(--accent);color:#fff;font-family:"JetBrains Mono",monospace;
+  font-size:11px;font-weight:600;padding:4px 10px;border-radius:7px;white-space:nowrap;transform:rotate(-3deg) scale(.8);opacity:0;transition:.2s}
+#cursor.show-tag .tag{opacity:1;transform:rotate(-3deg) scale(1)}
+@media(pointer:coarse){#cursor{display:none}}
