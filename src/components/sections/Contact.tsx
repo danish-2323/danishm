@@ -73,7 +73,7 @@ export function Contact() {
     <div className="mailrow reveal">
       <button className="btn" id="copyMail" type="button" data-cursor="copy">Copy email</button>
       <a className="btn" href="resume.pdf" download data-cursor="pdf ↓">Download resume (1 page) ↓</a>
-      <a className="btn" href="https://drive.google.com/file/d/1EWVXq2NHA_fXNmSorvcZqqOpkR_F8kFa/view?usp=drivesdk" target="_blank" rel="noopener" data-cursor="drive ↗">Resume on Drive ↗</a>
+      <a className="btn" href="https://drive.google.com/file/d/1jFeNMTGpq1Nv0p565yDC9eioCrqjP0wJ/view?usp=sharing">Resume on Drive ↗</a>
     </div>
     <div className="socials reveal">
       <a href="https://github.com/danish-2323" target="_blank" rel="noopener">GitHub ↗</a>
