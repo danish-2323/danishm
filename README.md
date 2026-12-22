@@ -6,7 +6,7 @@
 
 B.Tech AI & Data Science student at SKCT, Coimbatore. I build Java/Spring Boot and React systems, along with FastAPI-based AI tools.
 
-[Live Demo](https://danish-2323.github.io/danishm/) · [Resume](./public/resume.pdf) · [Report a Bug](https://github.com/danish-2323/danishm/issues)
+[Live Demo](https://danishm.vercel.app/) · [Resume](./public/resume.pdf) · [Report a Bug](https://github.com/danish-2323/danishm/issues)
 
 ![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
@@ -22,7 +22,7 @@ B.Tech AI & Data Science student at SKCT, Coimbatore. I build Java/Spring Boot a
 
 My personal developer portfolio, showcasing full-stack and AI/ML projects, technical skills, and coding activity. Built with React, TypeScript, Vite, and Tailwind CSS, with a custom design system, interactive animations, and a typed, tested codebase.
 
-🌐 **Live site:** [danish-2323.github.io/danishm](https://danish-2323.github.io/danishm/)
+🌐 **Live site:** [danishm.vercel.app](https://danishm.vercel.app/)
 
 ## Features
 
@@ -48,6 +48,7 @@ My personal developer portfolio, showcasing full-stack and AI/ML projects, techn
 | Testing | Vitest |
 | Code Quality | ESLint, Prettier |
 | CI/CD | GitHub Actions |
+| Hosting | Vercel |
 
 **Skills featured in the portfolio:** Java, Spring Boot, React, React Native, TypeScript, FastAPI, MySQL, Docker, LangChain, OpenCV, NLP.
 
@@ -108,19 +109,13 @@ The app runs at `http://localhost:5173`.
 
 ## Deployment
 
-The site is deployed to GitHub Pages at **https://danish-2323.github.io/danishm/**.
-
-```bash
-npm run build
-```
-
-Deploy the `dist/` folder through **Settings → Pages**, or use the included workflow at `.github/workflows/deploy.yml`. The Vite config uses `base: "./"`, so project subpaths work without changes.
-
-The project also deploys to Vercel or Netlify with these settings:
+The site is deployed to Vercel at **https://danishm.vercel.app/**, using these settings:
 
 - **Framework preset:** Vite
 - **Build command:** `npm run build`
 - **Output directory:** `dist`
+
+The project can also be deployed to Netlify with the same build command and output directory, or to GitHub Pages using the included workflow at `.github/workflows/deploy.yml`. The Vite config uses `base: "./"`, so project subpaths work without changes.
 
 ## Customization
 
@@ -136,7 +131,7 @@ The project also deploys to Vercel or Netlify with these settings:
 
 **Danish M**
 
-- 🌐 Portfolio: [danish-2323.github.io/danishm](https://danish-2323.github.io/danishm/)
+- 🌐 Portfolio: [danishm.vercel.app](https://danishm.vercel.app/)
 - 💻 GitHub: [@danish-2323](https://github.com/danish-2323)
 - 💼 LinkedIn: [linkedin.com/in/danishm23](https://www.linkedin.com/in/danishm23)
 - 📧 Email: [danishmoosashameem@gmail.com](mailto:danishmoosashameem@gmail.com)
